@@ -1,70 +1,27 @@
-# AutomateBarrie - Landing Page
+# bwabarrie.ca: Barrie Workflow Automation website
 
-Premium, mobile-responsive landing page for a web automation and SaaS agency based in Barrie, Ontario.
+The public site for Barrie Workflow Automation (BWA), a Barrie, Ontario web business.
 
-## Tech Stack
+## How it runs
+- **Live at https://bwabarrie.ca**, hosted on **Cloudflare Pages** (project `bwa-website`, also at bwa-website.pages.dev). HTTPS is forced by Cloudflare.
+- Domains are registered at GoDaddy, with DNS on Cloudflare. barriewebautomation.com is the old domain and should redirect to bwabarrie.ca.
+- Plain HTML, CSS and JavaScript. There's no build step.
+- **Deploy:** commit and push to `main` in GitHub Desktop. After a push, check that bwabarrie.ca shows the change.
 
-- **HTML5** - Semantic markup
-- **Tailwind CSS** - Utility-first styling via CDN
-- **Vanilla JavaScript** - No framework dependencies
-- **Web3Forms** - Contact form handling
+## Files
+- `index.html`: home page (services, AI-ready, pricing, how it works, what we build, contact)
+- `prices.html`: price guide (BWA plans + typical Barrie prices)
+- `faq.html`: FAQ (its JSON-LD schema must match the visible answers)
+- `privacy.html`, `terms.html`
+- `styles.css`, `script.js`
+- `sitemap.xml`, `robots.txt`, `llms.txt`
+- `james-walsh.vcf`: contact card behind the QR code
+- `assets/`: logo, favicons, social image
 
-## Features
+## Contact form
+`script.js` posts to **Web3Forms** (free plan, 250 submissions a month) with the access key for the "Barrie Web Automation" form. The key is meant to be public. If a send fails, the button shows the email and phone instead.
 
-- Dark-themed, modern tech aesthetic
-- Fully mobile-responsive design
-- Animated hero section with floating elements
-- Services section (Web Design, Custom SaaS, Workflow Automation)
-- Transparent pricing section ($1,000 setup + $100/mo)
-- Case studies/prototypes showcase
-- Working contact form via Web3Forms
-- Intersection Observer scroll animations
-- Parallax mouse-tracking effects
-- Accessible (reduced motion support, focus states)
-- SEO-optimized meta tags
+## Prices (Nov 2026)
+Website $500 setup + $100/mo. Website + Booking or Ordering $750 setup + $150/mo. Month to month, no HST charged (not registered). If prices change, update `index.html` (pricing section, form options, JSON-LD), `prices.html`, `faq.html` and `llms.txt` together.
 
-## Deployment to Netlify
-
-### Option 1: Drag & Drop
-1. Go to [app.netlify.com](https://app.netlify.com)
-2. Drag the entire project folder onto the deploy area
-3. Your site will be live in seconds
-
-### Option 2: Git-Based Deploy
-1. Push this folder to a GitHub/GitLab repository
-2. Connect the repo in Netlify dashboard
-3. Set publish directory to `.` (root)
-4. Deploy
-
-## Setup: Web3Forms Contact Form
-
-1. Go to [web3forms.com](https://web3forms.com)
-2. Enter your email to get a free Access Key
-3. Replace `YOUR_WEB3FORMS_ACCESS_KEY` in `index.html` (line in the contact form section) with your actual key
-4. Form submissions will be emailed to you directly
-
-## File Structure
-
-```
-agency-landing-page/
-├── index.html          # Main landing page
-├── styles.css          # Custom CSS (grid bg, scrollbar, animations)
-├── script.js           # Interactive JS (nav, form, animations)
-├── netlify.toml        # Netlify deployment config & headers
-└── README.md           # This file
-```
-
-## Customization
-
-- **Colors**: Edit the Tailwind config in `<script>` tag inside `index.html`
-- **Content**: Update text directly in `index.html`
-- **Contact Info**: Update email/location in the contact section
-- **Social Links**: Update footer social media URLs
-
-## Performance
-
-- No build step required
-- Tailwind loaded via CDN (cached globally)
-- Minimal custom CSS
-- Lazy-loaded animations via Intersection Observer
-- Optimized for Core Web Vitals
+`netlify.toml` is left over from an earlier host and isn't used.

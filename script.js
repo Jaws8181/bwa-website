@@ -1,10 +1,13 @@
 /**
  * Barrie Workflow Automation — interactions
  * Navbar scroll state, mobile menu, smooth scroll, reveal animations,
- * and PocketBase form submission.
+ * and Web3Forms form submission (free, emails each enquiry to James).
  */
 
-const PB_URL = 'https://pocketbase-production-84ab.up.railway.app';
+// Web3Forms access key for the "Barrie Web Automation" form (James's free
+// Web3Forms account, created Jun 24, 2026). It's meant to sit in the page code
+// (it only lets people send messages to his inbox), so it isn't a secret.
+const WEB3FORMS_KEY = 'efa8ef6c-1dbe-49a4-a9b7-d8c8f07370f7';
 document.addEventListener('DOMContentLoaded', () => {
 
     /* ---------------- Navbar scroll state ---------------- */
@@ -76,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    /* ---------------- Contact form (PocketBase) ---------------- */
+    /* ---------------- Contact form (Web3Forms) ---------------- */
     const form = document.getElementById('contactForm');
     const submitBtn = document.getElementById('submitBtn');
     const success = document.getElementById('successMsg');
@@ -91,52 +94,43 @@ document.addEventListener('DOMContentLoaded', () => {
             submitBtn.style.cursor = 'not-allowed';
 
             const data = new FormData(form);
-            const subscribed = document.getElementById('subscribe').checked;
             const name = data.get('name') || '';
-            const email = data.get('email') || '';
+            const company = data.get('company') || '';
 
             try {
-                // Save contact record
-                const contactRes = await fetch(`${PB_URL}/api/collections/contacts/records`, {
+                if (WEB3FORMS_KEY.startsWith('PASTE_')) throw new Error('Form key not set');
+                const res = await fetch('https://api.web3forms.com/submit', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                     body: JSON.stringify({
+                        access_key: WEB3FORMS_KEY,
+                        subject: `New BWA enquiry: ${company || name}`,
+                        from_name: 'bwabarrie.ca contact form',
                         name,
-                        email,
+                        email: data.get('email') || '',
                         phone: data.get('phone') || '',
-                        service: `${data.get('service') || ''} ${data.get('addon') || ''}`.trim(),
+                        company,
+                        plan: data.get('service') || '',
                         message: data.get('message') || '',
-                        subscribed
+                        botcheck: data.get('botcheck') ? true : ''
                     })
                 });
-                if (!contactRes.ok) throw new Error('Contact save failed');
-
-                // If opted in, save to subscribers
-                if (subscribed) {
-                    await fetch(`${PB_URL}/api/collections/subscribers/records`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            email,
-                            name,
-                            source: 'contact-form',
-                            unsubscribed: false
-                        })
-                    });
-                }
+                const result = await res.json().catch(() => ({}));
+                if (!res.ok || result.success === false) throw new Error('Send failed');
 
                 form.style.display = 'none';
                 success.classList.add('show');
                 form.reset();
 
             } catch (err) {
-                submitBtn.innerHTML = '<span>Failed to send — please try again.</span>';
+                // Never leave someone stuck: give them the direct routes.
+                submitBtn.innerHTML = '<span>Couldn’t send. Email james@bwabarrie.ca or call (705) 300-2404.</span>';
                 setTimeout(() => {
                     submitBtn.innerHTML = original;
                     submitBtn.disabled = false;
                     submitBtn.style.opacity = '';
                     submitBtn.style.cursor = '';
-                }, 3000);
+                }, 8000);
             }
         });
     }

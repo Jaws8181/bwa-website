@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What a Website Costs in Barrie | BWA Barrie — Barrie Workflow Automation</title>
+    <meta name="description" content="Plain website prices for Barrie and Simcoe County small businesses: what BWA charges, what's included, what's extra, and typical prices around Barrie (November 2026).">
+    <link rel="canonical" href="https://bwabarrie.ca/prices.html">
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/bwa-logo-512.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "What a website costs in Barrie",
+      "url": "https://bwabarrie.ca/prices.html",
+      "dateModified": "2026-11-25",
+      "about": { "@type": "LocalBusiness", "name": "Barrie Workflow Automation", "url": "https://bwabarrie.ca", "areaServed": "Simcoe County, Ontario" }
+    }
+    </script>
+    <style>
+        .faq-hero {
+            padding: 120px 0 60px;
+            text-align: center;
+        }
+        .faq-hero h1 { margin-bottom: 16px; }
+        .faq-hero p { color: var(--silver); max-width: 560px; margin: 0 auto; font-size: 1.1rem; }
+
+        .faq-section { padding: 20px 0 80px; }
+        .faq-group { max-width: 760px; margin: 0 auto 56px; }
+        .faq-group__label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 16px;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border-soft);
+        }
+        .faq-item:first-of-type { border-top: 1px solid var(--border-soft); }
+
+        .faq-q {
+            width: 100%;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: left;
+            padding: 20px 0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            transition: color 0.2s;
+        }
+        .faq-q:hover { color: var(--gold); }
+        .faq-q svg {
+            width: 20px; height: 20px;
+            flex-shrink: 0;
+            color: var(--gold);
+            transition: transform 0.3s ease;
+        }
+        .faq-item.open .faq-q svg { transform: rotate(45deg); }
+
+        .faq-a {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, padding 0.2s ease;
+        }
+        .faq-item.open .faq-a { max-height: 400px; padding-bottom: 20px; }
+        .faq-a p {
+            color: var(--silver);
+            line-height: 1.75;
+            font-size: 0.97rem;
+            margin: 0;
+        }
+        .faq-a a { color: var(--gold); text-decoration: underline; }
+
+        .faq-cta {
+            text-align: center;
+            padding: 60px 0;
+            border-top: 1px solid var(--border-soft);
+            max-width: 560px;
+            margin: 0 auto;
+        }
+        .faq-cta h2 { margin-bottom: 12px; }
+        .faq-cta p { color: var(--silver); margin-bottom: 28px; }
+    </style>
+    <style>
+        .pg { max-width: 880px; margin: 0 auto; display: grid; gap: 44px; }
+        .pg h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+        .pg p { color: var(--silver); }
+        .pg-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; display: grid; gap: 10px; }
+        .pg-plans { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .pg-price { font-size: 1.6rem; font-weight: 800; color: var(--white); }
+        .pg-price small { font-size: 0.95rem; color: var(--silver-dim); font-weight: 500; }
+        .pg ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: var(--silver); }
+        .pg-tbl { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+        .pg-tbl table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+        .pg-tbl th, .pg-tbl td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--border-soft); vertical-align: top; color: var(--silver); }
+        .pg-tbl th { color: var(--silver-dim); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; }
+        .pg-tbl tr:last-child td { border-bottom: 0; }
+        .pg-tbl tr.us td { color: var(--white); font-weight: 600; }
+        .pg-note { font-size: 0.88rem; color: var(--silver-dim); }
+        @media (max-width: 760px) { .pg-plans { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav class="nav" id="nav">
+        <div class="container nav__inner">
+            <a href="index.html" class="nav__logo" aria-label="Barrie Workflow Automation home">
+                <img src="assets/bwa-logo-cropped.svg" alt="Barrie Workflow Automation logo">
+            </a>
+            <div class="nav__links">
+                <a href="index.html#services">Services</a>
+                <a href="index.html#pricing">Pricing</a>
+                <a href="index.html#work">What We Build</a>
+                <a href="index.html#contact" class="btn btn--gold" style="padding:11px 22px;">Get Started</a>
+            </div>
+            <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+                <svg id="navIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+        <div class="nav__mobile" id="navMobile">
+            <a href="index.html#services">Services</a>
+            <a href="index.html#pricing">Pricing</a>
+            <a href="index.html#work">What We Build</a>
+            <a href="index.html#contact" class="cta">Get Started</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="faq-hero">
+        <div class="container">
+            <span class="eyebrow">Price Guide</span>
+            <hr class="divider divider--center">
+            <h1>What a Website Costs in <span class="accent">Barrie</span></h1>
+            <p>Plain numbers, so you can compare. Updated November 2026.</p>
+        </div>
+    </div>
+
+    <section class="faq-section">
+        <div class="container">
+            <div class="pg">
+
+                <div>
+                    <h2>BWA&rsquo;s prices</h2>
+                    <p>Two plans, month to month. You own your site, and no HST is charged.</p>
+                </div>
+                <div class="pg-plans">
+                    <div class="pg-card">
+                        <h3>Website</h3>
+                        <div class="pg-price">$500 <small>setup</small> + $100 <small>a month</small></div>
+                        <ul>
+                            <li>Website up to 5 pages, written with you</li>
+                            <li>Hosting, security and backups</li>
+                            <li>Google Business Profile set up and kept up to date</li>
+                            <li>A prices and FAQ page Google and AI tools can quote</li>
+                            <li>Contact form straight to your email</li>
+                            <li>1 change a month</li>
+                        </ul>
+                    </div>
+                    <div class="pg-card">
+                        <h3>Website + Booking or Ordering</h3>
+                        <div class="pg-price">$750 <small>setup</small> + $150 <small>a month</small></div>
+                        <ul>
+                            <li>Everything in Website</li>
+                            <li>Online booking with reminders, or pickup ordering with no delivery-app commission</li>
+                            <li>Review-request link and QR card</li>
+                            <li>1 Google post a month, written for you</li>
+                            <li>3 changes a month</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="pg-card">
+                    <h3>What&rsquo;s extra</h3>
+                    <ul>
+                        <li>More changes than your plan includes: $50 an hour</li>
+                        <li>A logo: $150</li>
+                        <li>An online store that ships products: quoted</li>
+                        <li>Custom tools, like an order dashboard for your shop: quoted</li>
+                        <li>Booking and ordering run on Square (free to start, card fees only) or a tool you already use, like Jobber. There&rsquo;s no extra software bill from us.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2>What moves a website&rsquo;s price</h2>
+                    <ul>
+                        <li><strong>Pages.</strong> Most small businesses need 3 to 5: home, services, prices, about, contact.</li>
+                        <li><strong>Booking or ordering.</strong> Letting customers book a time or order online adds setup work.</li>
+                        <li><strong>An online store.</strong> Shipping, stock and taxes add the most work.</li>
+                        <li><strong>Writing and photos.</strong> If the designer writes your pages, that&rsquo;s time. Your own photos always look best.</li>
+                        <li><strong>Custom tools.</strong> Anything built just for you, like a staff dashboard, is priced on its own.</li>
+                        <li><strong>Ongoing changes.</strong> Monthly plans usually include a few. Hourly work after that is common.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2>Typical prices around Barrie</h2>
+                    <p>From published prices of Barrie-area and Ontario web designers, checked November 2026. Most add HST.</p>
+                </div>
+                <div class="pg-tbl">
+                    <table>
+                        <thead><tr><th>Option</th><th>Up front</th><th>Monthly</th><th>Good to know</th></tr></thead>
+                        <tbody>
+                            <tr><td>Do it yourself (Wix, Squarespace)</td><td>$0</td><td>about $21&ndash;44</td><td>You build and update it yourself</td></tr>
+                            <tr><td>Basic site from a local designer</td><td>about $450&ndash;1,000</td><td>often $25&ndash;200 for care</td><td>Hosting is sometimes extra</td></tr>
+                            <tr><td>$0-down website subscription</td><td>$0</td><td>about $99&ndash;150</td><td>Often a 12-month contract; check who owns the site</td></tr>
+                            <tr><td>Larger agency</td><td>$3,000 and up</td><td>varies</td><td>More meetings, bigger projects</td></tr>
+                            <tr class="us"><td>BWA</td><td>$500 or $750</td><td>$100 or $150</td><td>Month to month, you own the site, no HST charged</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="pg-note">BWA isn&rsquo;t registered for HST yet, so the price you see is the price you pay. If that changes, HST will be added, and most businesses can claim it back.</p>
+
+            </div>
+
+            <!-- CTA -->
+            <div class="faq-cta">
+                <h2>Want a price for <span class="accent">your business?</span></h2>
+                <p>Send us a message and we'll get back to you within 24 hours.</p>
+                <a href="index.html#contact" class="btn btn--gold">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer__inner">
+            <a href="index.html" class="footer__logo" aria-label="Barrie Workflow Automation home">
+                <img src="assets/bwa-logo-cropped.svg" alt="Barrie Workflow Automation logo">
+            </a>
+            <p>&copy; 2026 Barrie Workflow Automation. All rights reserved. Barrie, Ontario. &nbsp;|&nbsp; <a href="faq.html" style="color:var(--silver-dim); text-decoration:underline;">FAQ</a> &nbsp;|&nbsp; <a href="prices.html" style="color:var(--silver-dim); text-decoration:underline;">Prices</a> &nbsp;|&nbsp; <a href="privacy.html" style="color:var(--silver-dim); text-decoration:underline;">Privacy</a> &nbsp;|&nbsp; <a href="terms.html" style="color:var(--silver-dim); text-decoration:underline;">Terms</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Nav scroll
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 40);
+        }, { passive: true });
+
+        // Mobile menu
+        const toggle = document.getElementById('navToggle');
+        const mobile = document.getElementById('navMobile');
+        const icon = document.getElementById('navIcon');
+        const OPEN = 'M6 18L18 6M6 6l12 12';
+        const CLOSED = 'M4 6h16M4 12h16M4 18h16';
+        let open = false;
+        toggle.addEventListener('click', () => {
+            open = !open;
+            mobile.classList.toggle('open', open);
+            icon.querySelector('path').setAttribute('d', open ? OPEN : CLOSED);
+            toggle.setAttribute('aria-expanded', String(open));
+        });
+
+        // FAQ accordion
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.querySelector('.faq-q').addEventListener('click', () => {
+                const isOpen = item.classList.contains('open');
+                document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+                if (!isOpen) item.classList.add('open');
+            });
+        });
+    </script>
+</body>
+</html>

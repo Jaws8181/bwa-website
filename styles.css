@@ -235,6 +235,13 @@ h3 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; }
 @media (max-width: 960px) {
     .pricing-tiers { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
 }
+.pricing-tiers--two { grid-template-columns: repeat(2, 1fr); max-width: 880px; margin: 0 auto; }
+.pricing-tiers--two .price-row { margin-top: 22px; }
+@media (max-width: 960px) {
+    .pricing-tiers--two { grid-template-columns: 1fr; max-width: 520px; }
+}
+.price-extras { max-width: 880px; margin: 24px auto 0; padding: 18px 22px; border: 1px solid var(--border-soft); border-radius: var(--radius-sm); background: var(--bg-elevated); display: grid; gap: 6px; text-align: center; color: var(--silver); font-size: 0.95rem; }
+.price-extras strong { color: var(--white); }
 .price-card {
     background: var(--bg-elevated); border: 1px solid var(--border);
     border-radius: var(--radius); overflow: hidden; position: relative;
@@ -364,3 +371,11 @@ select {
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; }
 }
+
+/* ----------------------------- How it works ------------------------------ */
+.steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; padding: 0; margin: 0; }
+.step { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px 24px; display: grid; gap: 10px; align-content: start; }
+.step__num { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--gold-border); background: var(--gold-soft); color: var(--gold); font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.step p { color: var(--silver); font-size: 0.95rem; }
+@media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
