@@ -80,9 +80,11 @@
     <div class="switches__body" id="switchesBody">
         <p>Flip one and watch the site change.</p>
         <label><input type="checkbox" data-switch="closed"><span>Closed today</span></label> <label><input type="checkbox" data-switch="sold" data-item-id="sourdough"><span>Sold out: Sourdough loaf</span></label> <label><input type="checkbox" data-switch="paused"><span>Pause online orders</span></label>
+        <a class="switches__owner" href="owner.html">Open the owner&rsquo;s screen &rarr;</a>
         <p class="switches__note">On a real site, BWA flips these for the owner. Free on the Booking or Ordering plan.</p>
     </div>
 </section>
+<script type="application/json" id="kitData">{"items": [{"id": "sourdough", "name": "Sourdough loaf", "price": 8, "stock": 9}, {"id": "multigrain", "name": "Seeded multigrain", "price": 7.5, "stock": 6}, {"id": "baguette", "name": "Baguette", "price": 4.5, "stock": 10}, {"id": "butter-tarts", "name": "Butter tarts", "price": 14, "stock": 5}, {"id": "cinnamon-buns", "name": "Cinnamon buns", "price": 12, "stock": 4}, {"id": "scones", "name": "Cheddar scones", "price": 10, "stock": 6}], "seed": [{"id": "sample1", "who": "Sam P.", "slot": "11:30", "lines": [{"id": "sourdough", "name": "Sourdough loaf", "qty": 1, "price": 8}, {"id": "butter-tarts", "name": "Butter tarts", "qty": 1, "price": 14}], "total": 22, "status": "done"}, {"id": "sample2", "who": "Dana R.", "slot": "12:00", "lines": [{"id": "multigrain", "name": "Seeded multigrain", "qty": 2, "price": 7.5}], "total": 15.0, "status": "ready"}, {"id": "sample3", "who": "Chris L.", "slot": "12:30", "lines": [{"id": "sourdough", "name": "Sourdough loaf", "qty": 2, "price": 8}, {"id": "cinnamon-buns", "name": "Cinnamon buns", "qty": 1, "price": 12}], "total": 28, "status": "new"}]}</script>
 <script src="/demo/_kit/kit.js" defer></script>
 </body>
 </html>

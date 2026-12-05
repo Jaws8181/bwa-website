@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner&rsquo;s screen (demo) | Tall Pine Bakehouse</title>
+    <meta name="description" content="A demo of the owner&rsquo;s side of a custom ordering system: today&rsquo;s orders, stock and the day&rsquo;s total.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#1F3D2B">
+    <link rel="preload" href="/demo/_kit/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/demo/_kit/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/demo/_kit/kit.css">
+    <style>:root { --bg: #F6F1E7; --ink: #1c1c1a; --accent: #1F3D2B; --soft: #ECE5D6; --muted: #5f5b52; --on-accent: #ffffff; }</style>
+</head>
+<body class="ownerpage" data-site="tall-pine-bakehouse" data-demo="1" data-feature="order" data-page="owner">
+<aside class="demobar" aria-label="About this demo">
+    <div class="wrap demobar__in">
+        <p class="demobar__what"><strong>Demo.</strong> Tall Pine Bakehouse is made up. <span>Barrie Workflow Automation built it to show what we build.</span></p>
+        <a class="demobar__back" href="/#showroom">&larr; Back to BWA</a>
+        <p class="demobar__trades"><span>See it as</span> <a href="/demo/" aria-current="true">Bakery</a> <a href="/demo/plumber/">Plumber</a> <a href="/demo/butcher/">Butcher</a> <a href="/demo/accountant/">Accountant</a></p>
+    </div>
+</aside>
+<div class="notice" id="notice" role="status" hidden></div>
+<header class="top">
+    <div class="wrap top__in">
+        <p class="top__name">Tall Pine Bakehouse <span class="top__role">Owner&rsquo;s screen</span></p>
+        <a class="btn top__cta" href="index.html">View the shop</a>
+    </div>
+</header>
+<main>
+<section class="pagehead">
+    <div class="wrap">
+        <p class="eyebrow">Demo &middot; the owner&rsquo;s side</p>
+        <h1>Today at the shop</h1>
+        <p class="lead">This is what the owner sees. Place a pretend order on the shop and it lands here, and the stock counts itself down.</p>
+        <div class="hero__cta">
+            <a class="btn btn--solid" href="order.html">Place a pretend order</a>
+            <button type="button" class="btn" id="resetDemo">Reset the demo</button>
+        </div>
+    </div>
+</section>
+<section class="tight">
+    <div class="wrap">
+        <dl class="stats" aria-live="polite">
+            <div class="card"><dt>Orders today</dt><dd id="statOrders">0</dd></div>
+            <div class="card"><dt>Waiting on you</dt><dd id="statNew">0</dd></div>
+            <div class="card"><dt>Today&rsquo;s total</dt><dd id="statTotal">$0</dd></div>
+        </dl>
+        <div class="board" id="board">
+            <section class="col" aria-labelledby="colNew"><h2 id="colNew">New <span data-count="new">0</span></h2><div class="col__list" data-col="new"></div></section>
+            <section class="col" aria-labelledby="colReady"><h2 id="colReady">Ready for pickup <span data-count="ready">0</span></h2><div class="col__list" data-col="ready"></div></section>
+            <section class="col" aria-labelledby="colDone"><h2 id="colDone">Picked up <span data-count="done">0</span></h2><div class="col__list" data-col="done"></div></section>
+        </div>
+        <h2 class="group">Stock</h2>
+        <p class="muted">Every order takes its items off the count. At zero, the shop shows &ldquo;Sold out today&rdquo; by itself.</p>
+        <ul class="list stock" id="stock"></ul>
+        <div class="card about">
+            <h2>What this is</h2>
+            <p>A custom ordering system: the business&rsquo;s own order page and its own screen behind it, built around how that one shop works. Orders, stock and the day&rsquo;s numbers in one place, with no delivery-app cut.</p>
+            <p class="muted">This one is a demo. Everything on it is made up and stays in your own browser: nothing is ordered, charged or stored. A real one is built and quoted for the business.</p>
+            <a class="btn btn--solid" href="https://bwabarrie.ca/#contact">Ask BWA about one</a>
+        </div>
+    </div>
+</section>
+</main>
+<section class="switches" id="switches" aria-label="Demo: the owner's quick switches">
+    <button type="button" class="switches__tab" aria-expanded="true" aria-controls="switchesBody">Owner&rsquo;s quick switches <span>Demo</span></button>
+    <div class="switches__body" id="switchesBody">
+        <p>Flip one and watch the site change.</p>
+        <label><input type="checkbox" data-switch="closed"><span>Closed today</span></label> <label><input type="checkbox" data-switch="sold" data-item-id="sourdough"><span>Sold out: Sourdough loaf</span></label> <label><input type="checkbox" data-switch="paused"><span>Pause online orders</span></label>
+        
+        <p class="switches__note">On a real site, BWA flips these for the owner. Free on the Booking or Ordering plan.</p>
+    </div>
+</section>
+<script type="application/json" id="kitData">{"items": [{"id": "sourdough", "name": "Sourdough loaf", "price": 8, "stock": 9}, {"id": "multigrain", "name": "Seeded multigrain", "price": 7.5, "stock": 6}, {"id": "baguette", "name": "Baguette", "price": 4.5, "stock": 10}, {"id": "butter-tarts", "name": "Butter tarts", "price": 14, "stock": 5}, {"id": "cinnamon-buns", "name": "Cinnamon buns", "price": 12, "stock": 4}, {"id": "scones", "name": "Cheddar scones", "price": 10, "stock": 6}], "seed": [{"id": "sample1", "who": "Sam P.", "slot": "11:30", "lines": [{"id": "sourdough", "name": "Sourdough loaf", "qty": 1, "price": 8}, {"id": "butter-tarts", "name": "Butter tarts", "qty": 1, "price": 14}], "total": 22, "status": "done"}, {"id": "sample2", "who": "Dana R.", "slot": "12:00", "lines": [{"id": "multigrain", "name": "Seeded multigrain", "qty": 2, "price": 7.5}], "total": 15.0, "status": "ready"}, {"id": "sample3", "who": "Chris L.", "slot": "12:30", "lines": [{"id": "sourdough", "name": "Sourdough loaf", "qty": 2, "price": 8}, {"id": "cinnamon-buns", "name": "Cinnamon buns", "qty": 1, "price": 12}], "total": 28, "status": "new"}]}</script>
+<script src="/demo/_kit/kit.js" defer></script>
+</body>
+</html>

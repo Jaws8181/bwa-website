@@ -65,9 +65,11 @@
     <div class="switches__body" id="switchesBody">
         <p>Flip one and watch the site change.</p>
         <label><input type="checkbox" data-switch="closed"><span>Closed today</span></label> <label><input type="checkbox" data-switch="sold" data-item-id="ribeye"><span>Sold out: Ribeye steaks</span></label> <label><input type="checkbox" data-switch="paused"><span>Pause online orders</span></label>
+        <a class="switches__owner" href="owner.html">Open the owner&rsquo;s screen &rarr;</a>
         <p class="switches__note">On a real site, BWA flips these for the owner. Free on the Booking or Ordering plan.</p>
     </div>
 </section>
+<script type="application/json" id="kitData">{"items": [{"id": "ribeye", "name": "Ribeye steaks", "price": 38, "stock": 6}, {"id": "ground-beef", "name": "Lean ground beef", "price": 16, "stock": 12}, {"id": "sausages", "name": "House sausages", "price": 12, "stock": 10}, {"id": "chicken", "name": "Chicken breasts", "price": 18, "stock": 8}, {"id": "bacon", "name": "Thick-cut bacon", "price": 11, "stock": 7}], "seed": [{"id": "sample1", "who": "Sam P.", "slot": "11:00", "lines": [{"id": "ribeye", "name": "Ribeye steaks", "qty": 1, "price": 38}, {"id": "chicken", "name": "Chicken breasts", "qty": 1, "price": 18}], "total": 56, "status": "done"}, {"id": "sample2", "who": "Dana R.", "slot": "12:30", "lines": [{"id": "ground-beef", "name": "Lean ground beef", "qty": 2, "price": 16}], "total": 32, "status": "ready"}, {"id": "sample3", "who": "Chris L.", "slot": "2:00", "lines": [{"id": "ribeye", "name": "Ribeye steaks", "qty": 2, "price": 38}, {"id": "bacon", "name": "Thick-cut bacon", "qty": 1, "price": 11}], "total": 87, "status": "new"}]}</script>
 <script src="/demo/_kit/kit.js" defer></script>
 </body>
 </html>
