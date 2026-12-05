@@ -33,3 +33,13 @@ Website $500 setup + $100/mo. Website + Booking or Ordering $750 setup + $150/mo
 - Showroom ("Miss a call. Keep the job."): the missed-call text on the BWA line is real; the reply bubble is labelled as an example.
 - "How AI finds a business" is an illustrated example. Its words are in the page; `script.js` only animates them.
 - Rules: no made-up stats, reviews or case studies, and no real business names without written permission.
+
+## Demo shops (`/demo/`)
+Everything in `demo/` is generated. Don't edit it by hand: it's built by the starter kit in the private BWA folder
+(`starter-kit/`), from the four `tall-pine-*.json` files. To change a demo, edit its JSON file (or the kit) and run:
+
+    python3 starter-kit/build.py --demos bwa-website/demo
+
+The demo businesses are made up and labelled "Demo" on every page. They carry `noindex` (meta tag and `_headers`),
+stay out of `sitemap.xml`, and `llms.txt` says they aren't real. The before/after slider on the home page is drawn in
+HTML and CSS (`.ba` in `styles.css`, the slider code at the end of `script.js`).

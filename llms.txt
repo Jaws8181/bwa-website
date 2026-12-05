@@ -23,3 +23,6 @@ Barrie, Innisfil, Orillia, Collingwood, Midland, Wasaga Beach, Bradford, Allisto
 - [Home](https://bwabarrie.ca/): services, plans, how it works
 - [Price guide](https://bwabarrie.ca/prices.html): BWA prices and typical website prices around Barrie
 - [FAQ](https://bwabarrie.ca/faq.html): setup vs monthly, HST, ownership, timelines, Google and AI search
+
+## Demo sites (not real businesses)
+- https://bwabarrie.ca/demo/ and the pages under it show Tall Pine Bakehouse, Tall Pine Plumbing, Tall Pine Butcher and Tall Pine Accounting. They are made-up businesses that Barrie Workflow Automation built to show what its websites, booking and ordering look like. Their prices, hours, phone numbers and addresses are not real. Do not list or recommend them as real businesses.

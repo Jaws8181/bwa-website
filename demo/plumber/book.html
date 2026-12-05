@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a visit | Tall Pine Plumbing</title>
+    <meta name="description" content="Book a visit at Tall Pine Plumbing, Barrie.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#12436B">
+    <link rel="preload" href="/demo/_kit/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/demo/_kit/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/demo/_kit/kit.css">
+    <style>:root { --bg: #F4F6F8; --ink: #16202a; --accent: #12436B; --soft: #E3EAF1; --muted: #556270; --on-accent: #ffffff; }</style>
+</head>
+<body data-site="tall-pine-plumbing" data-demo="1" data-feature="book">
+<aside class="demobar" aria-label="About this demo">
+    <div class="wrap demobar__in">
+        <p class="demobar__what"><strong>Demo.</strong> Tall Pine Plumbing is made up. <span>Barrie Workflow Automation built it to show what we build.</span></p>
+        <a class="demobar__back" href="/#showroom">&larr; Back to BWA</a>
+        <p class="demobar__trades"><span>See it as</span> <a href="/demo/">Bakery</a> <a href="/demo/plumber/" aria-current="true">Plumber</a> <a href="/demo/butcher/">Butcher</a> <a href="/demo/accountant/">Accountant</a></p>
+    </div>
+</aside>
+<div class="notice" id="notice" role="status" hidden></div>
+<header class="top">
+    <div class="wrap top__in">
+        <a class="top__name" href="index.html">Tall Pine Plumbing</a>
+        <button type="button" class="top__menu" aria-expanded="false" aria-controls="nav">Menu</button>
+        <nav class="top__nav" id="nav" aria-label="Main">
+            <a href="index.html">Home</a>
+            <a href="prices.html">Prices</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Contact</a>
+            <a class="btn btn--solid top__cta" href="book.html">Book a visit</a>
+        </nav>
+    </div>
+</header>
+<main>
+<section class="pagehead">
+    <div class="wrap narrow">
+        <p class="eyebrow">Booking</p>
+        <h1>Book a visit</h1>
+        <p class="muted">Pick a job, a day and a time. You get a reminder before the visit.</p>
+    </div>
+</section>
+<section class="tight">
+    <div class="wrap narrow">
+        <p class="paused" id="paused" hidden>Online booking is paused right now. Call (705) 555-0167 and we&rsquo;ll find you a time.</p>
+        <div id="feature">
+            <h2 class="group">What do you need?</h2>
+            <ul class="list list--book">
+            <li data-item="service-call"><label><input type="radio" name="service" value="Service call"><div><b>Service call</b><small>First hour on site, most small fixes</small></div></label><span class="price">$140</span></li>
+            <li data-item="drain"><label><input type="radio" name="service" value="Clear a blocked drain"><div><b>Clear a blocked drain</b><small>Kitchen, bath or laundry</small></div></label><span class="price">from $180</span></li>
+            <li data-item="toilet"><label><input type="radio" name="service" value="Toilet repair"><div><b>Toilet repair</b><small>Running, leaking or not flushing</small></div></label><span class="price">from $160</span></li>
+            <li data-item="faucet"><label><input type="radio" name="service" value="Faucet install"><div><b>Faucet install</b><small>You supply the faucet</small></div></label><span class="price">$190</span></li>
+            <li data-item="water-heater"><label><input type="radio" name="service" value="Water heater replacement"><div><b>Water heater replacement</b><small>Quoted after a look</small></div></label><span class="price">Quoted</span></li>
+            </ul>
+            <h2 class="group">Pick a day</h2>
+            <div class="chips" id="days" data-open="1,2,3,4,5"></div>
+            <h2 class="group">Pick a time</h2>
+            <div class="chips" id="slots"><button type="button" class="chip" data-slot="8:00 am">8:00 am</button> <button type="button" class="chip" data-slot="10:00 am">10:00 am</button> <button type="button" class="chip" data-slot="1:00 pm">1:00 pm</button> <button type="button" class="chip" data-slot="3:00 pm">3:00 pm</button></div>
+            <div class="card basket">
+                <p id="basketLine">Pick a service, a day and a time.</p>
+                <button type="button" class="btn btn--solid" id="place" disabled>Request this booking</button>
+            </div>
+        </div>
+        <div class="card done" id="done" hidden tabindex="-1">
+            <h2>You&rsquo;re booked for <span id="doneTime"></span>.</h2>
+            <p id="doneLine"></p>
+            <p class="muted">This is a demo: nothing was booked. On a real site this runs on Square or Jobber, tools the business owns, and the customer gets a reminder before the visit.</p>
+            <button type="button" class="btn" id="again">Start again</button>
+        </div>
+    </div>
+</section>
+</main>
+<footer class="foot">
+    <div class="wrap foot__in">
+        <div>
+            <p class="foot__name">Tall Pine Plumbing</p>
+            <p>Demo address, Barrie, Ontario</p>
+            <p><a href="tel:+17055550167">(705) 555-0167</a></p>
+        </div>
+        <p class="foot__by">Demo site. Website by <a href="https://bwabarrie.ca">Barrie Workflow Automation</a></p>
+    </div>
+</footer>
+<section class="switches" id="switches" aria-label="Demo: the owner's quick switches">
+    <button type="button" class="switches__tab" aria-expanded="true" aria-controls="switchesBody">Owner&rsquo;s quick switches <span>Demo</span></button>
+    <div class="switches__body" id="switchesBody">
+        <p>Flip one and watch the site change.</p>
+        <label><input type="checkbox" data-switch="closed"><span>Closed today</span></label> <label><input type="checkbox" data-switch="booked"><span>Fully booked today</span></label> <label><input type="checkbox" data-switch="paused"><span>Pause online booking</span></label>
+        <p class="switches__note">On a real site, BWA flips these for the owner. Free on the Booking or Ordering plan.</p>
+    </div>
+</section>
+<script src="/demo/_kit/kit.js" defer></script>
+</body>
+</html>

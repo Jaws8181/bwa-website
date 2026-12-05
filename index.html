@@ -161,7 +161,7 @@
             </div>
 
             <!-- Drawn phone: a pretend shop's pickup ordering page. Tall Pine Bakehouse is made up. -->
-            <a class="phone" href="#showroom" aria-label="A demo: the pickup ordering page of Tall Pine Bakehouse, a made-up shop. Go to the demos.">
+            <a class="phone" href="/demo/" aria-label="A demo: the pickup ordering page of Tall Pine Bakehouse, a made-up shop. Open the demo shop.">
                 <div class="phone__body">
                     <div class="phone__notch"></div>
                     <div class="phone__screen" aria-hidden="true">
@@ -176,7 +176,7 @@
                         <div class="ps-cta"><span>Place pickup order &middot; $8</span><span>Order in. See you at 12:00</span></div>
                     </div>
                 </div>
-                <span class="phone__cap">A made-up shop, to show what we build</span>
+                <span class="phone__cap">A made-up shop. Tap to walk through it.</span>
             </a>
         </div>
     </header>
@@ -209,6 +209,16 @@
             </div>
 
             <div class="demo-links reveal">
+                <a class="demo-link" href="/demo/">
+                    <h3>Walk through a demo shop</h3>
+                    <p>Tall Pine Bakehouse is made up, but the site works. Place a pretend pickup order and see what your customers would see.</p>
+                    <span class="go">Open the demo shop</span>
+                </a>
+                <a class="demo-link" href="/demo/#switches">
+                    <h3>Flip the owner&rsquo;s switches</h3>
+                    <p>Closed today. Sold out. Pause orders. Flip one and watch the shop change. On a real site you ask and we flip it.</p>
+                    <span class="go">Try the quick switches</span>
+                </a>
                 <a class="demo-link" href="#builder">
                     <h3>Build your price</h3>
                     <p>Pick a plan and extras. See the setup and monthly cost, to the dollar.</p>
@@ -220,6 +230,7 @@
                     <span class="go">Play the example</span>
                 </a>
             </div>
+            <p class="demo-trades reveal">Not a bakery? See the same site dressed as a <a href="/demo/plumber/">plumber</a>, a <a href="/demo/butcher/">butcher</a> or an <a href="/demo/accountant/">accountant</a>. All made up, all working.</p>
         </div>
     </section>
 
@@ -538,6 +549,55 @@
                         </div>
                     </div>
                 </article>
+            </div>
+
+            <!-- Before / after: both sides are drawn, and the business is made up. -->
+            <div class="ba reveal">
+                <div class="ba__head">
+                    <span class="eyebrow">Before and after</span>
+                    <h3>The same business, <em>made over</em></h3>
+                    <p>Drag the gold handle. This is a made-up example, not a real business.</p>
+                </div>
+                <div class="ba__stage" id="ba">
+                    <div class="ba__pane ba__after" aria-hidden="true">
+                        <div class="new">
+                            <div class="new__top"><b>Tall Pine Plumbing</b><span>Book a visit</span></div>
+                            <div class="new__body">
+                                <div>
+                                    <small>Plumber &middot; Barrie</small>
+                                    <strong>Leaks, drains and water heaters, fixed properly.</strong>
+                                    <i>Monday to Friday, 8 to 5</i>
+                                </div>
+                                <ul>
+                                    <li><span>Service call</span><b>$140</b></li>
+                                    <li><span>Clear a blocked drain</span><b>from $180</b></li>
+                                    <li><span>Faucet install</span><b>$190</b></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ba__pane ba__before" aria-hidden="true">
+                        <div class="old">
+                            <div class="old__bar">TALL PINE PLUMBING</div>
+                            <div class="old__nav">Home | About Us | Services | Links | Guestbook</div>
+                            <div class="old__body">
+                                <p class="old__hi">Welcome to our web site!</p>
+                                <p>We offer all kinds of plumbing services for residential and commercial customers. Please call for more information.</p>
+                                <p><u>Hours:</u> please call.</p>
+                                <p><u>Prices:</u> please call for a quote.</p>
+                                <p class="old__small">Best viewed on a desktop computer. Last updated 2014.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="ba__tag ba__tag--before" aria-hidden="true">Before</span>
+                    <span class="ba__tag ba__tag--after" aria-hidden="true">After</span>
+                    <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Compare before and after. Lower shows more of the new site, higher shows more of the old one.">
+                    <div class="ba__handle" aria-hidden="true"></div>
+                </div>
+                <div class="ba__notes">
+                    <p><b>Before</b> No prices, no hours, no way to book, and hard to read on a phone.</p>
+                    <p><b>After</b> Prices posted, hours current, booking online, and built for a phone first. <a href="/demo/plumber/">Open the after version</a></p>
+                </div>
             </div>
         </div>
     </section>

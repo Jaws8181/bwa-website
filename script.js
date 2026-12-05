@@ -256,4 +256,29 @@ document.addEventListener('DOMContentLoaded', () => {
         if (calm) replay.hidden = true;
         else replay.addEventListener('click', play);
     }
+
+    /* ---------- Before / after slider ----------
+       Drag anywhere on the picture, or use the arrow keys on the hidden range. */
+    const ba = document.getElementById('ba');
+    if (ba) {
+        const range = ba.querySelector('.ba__range');
+        const set = (v) => {
+            v = Math.max(0, Math.min(100, v));
+            ba.style.setProperty('--pos', v + '%');
+            range.value = Math.round(v);
+        };
+        const fromPointer = (ev) => {
+            const r = ba.getBoundingClientRect();
+            set((ev.clientX - r.left) / r.width * 100);
+        };
+        let dragging = false;
+        ba.addEventListener('pointerdown', (ev) => {
+            dragging = true;
+            if (ba.setPointerCapture) ba.setPointerCapture(ev.pointerId);
+            fromPointer(ev);
+        });
+        ba.addEventListener('pointermove', (ev) => { if (dragging) fromPointer(ev); });
+        ['pointerup', 'pointercancel'].forEach(n => ba.addEventListener(n, () => { dragging = false; }));
+        range.addEventListener('input', () => set(+range.value));
+    }
 });
