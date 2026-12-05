@@ -177,6 +177,19 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         builder.addEventListener('change', render);
+
+        // On phones the builder starts closed behind a button (styles.css hides it
+        // only at phone width). Any link to #builder opens it, and so does the button.
+        const toggle = $('builderToggle');
+        const openBuilder = () => {
+            builder.classList.remove('is-closed');
+            if (toggle) toggle.setAttribute('aria-expanded', 'true');
+        };
+        if (toggle && location.hash !== '#builder') {
+            builder.classList.add('is-closed');
+            toggle.addEventListener('click', openBuilder);
+            document.querySelectorAll('a[href="#builder"]').forEach(a => a.addEventListener('click', openBuilder));
+        }
         $('bHrPlus').addEventListener('click', () => { hours = Math.min(MAX_HOURS, hours + 1); render(); });
         $('bHrMinus').addEventListener('click', () => { hours = Math.max(0, hours - 1); render(); });
 
