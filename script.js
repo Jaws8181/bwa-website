@@ -134,4 +134,126 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
+    /* ---------------- Price builder ----------------
+       The only prices on the site. If prices change, change them here AND in
+       index.html (plan cards, form options, JSON-LD), prices.html, faq.html
+       and llms.txt together. */
+    const builder = document.getElementById('builder');
+    if (builder) {
+        const PLANS = {
+            website: { name: 'Website', setup: 500, monthly: 100, option: 'Website ($500 setup + $100/mo)' },
+            booking: { name: 'Website + Booking or Ordering', setup: 750, monthly: 150, option: 'Website + Booking or Ordering ($750 setup + $150/mo)' }
+        };
+        const LOGO = 150;      // one time
+        const HOURLY = 50;     // extra changes, per hour
+        const MAX_HOURS = 10;
+        let hours = 0;
+
+        const money = (n) => '$' + n.toLocaleString('en-CA');
+        const $ = (id) => document.getElementById(id);
+        const logo = $('bLogo'), custom = $('bCustom');
+
+        const quote = () => {
+            const key = builder.querySelector('input[name="bPlan"]:checked').value;
+            const plan = PLANS[key];
+            const lines = [[plan.name + ' setup', plan.setup]];
+            if (logo.checked) lines.push(['Logo', LOGO]);
+            const start = lines.reduce((sum, l) => sum + l[1], 0);
+            const changes = hours * HOURLY;
+            return { key, plan, lines, start, changes, year: start + changes + plan.monthly * 12 };
+        };
+
+        const render = () => {
+            const q = quote();
+            $('bStart').textContent = money(q.start);
+            $('bMonth').textContent = money(q.plan.monthly);
+            $('bYear').textContent = money(q.year);
+            $('bHr').textContent = hours + ' h';
+            const rows = q.lines.map(l => `<li><span>${l[0]}</span><span>${money(l[1])}</span></li>`);
+            if (hours) rows.push(`<li><span>Extra changes, ${hours} h (billed only if used)</span><span>${money(q.changes)}</span></li>`);
+            if (custom.checked) rows.push('<li><span>Online store or custom tool</span><span>quoted</span></li>');
+            $('bLines').innerHTML = rows.join('');
+        };
+
+        builder.addEventListener('change', render);
+        $('bHrPlus').addEventListener('click', () => { hours = Math.min(MAX_HOURS, hours + 1); render(); });
+        $('bHrMinus').addEventListener('click', () => { hours = Math.max(0, hours - 1); render(); });
+
+        // "Send me this quote": pick the plan in the form and write the quote into the message.
+        let lastAuto = '';
+        $('bSend').addEventListener('click', () => {
+            const q = quote();
+            const select = document.getElementById('service');
+            const message = document.getElementById('message');
+            if (select) select.value = q.plan.option;
+            const extras = [];
+            if (logo.checked) extras.push('logo ' + money(LOGO));
+            if (hours) extras.push(`${hours} h of extra changes ${money(q.changes)} (only if used)`);
+            if (custom.checked) extras.push('online store or custom tool (to be quoted)');
+            const text = 'My quote from the price builder:\n'
+                + `Plan: ${q.plan.name}\n`
+                + `Extras: ${extras.length ? extras.join(', ') : 'none'}\n`
+                + `To get started: ${money(q.start)}. Each month: ${money(q.plan.monthly)}. First year, all in: ${money(q.year)}.\n\n`;
+            if (message && (!message.value.trim() || message.value === lastAuto)) {
+                message.value = text;
+                lastAuto = text;
+            }
+            priceCards.forEach(card => card.classList.remove('selected'));
+        });
+
+        render();
+    }
+
+    /* ---------------- "How AI finds a business" example ----------------
+       The words are already in the page. This only plays them in: the question
+       types out, the answer fades in, then each source lights up the matching
+       fact on the left. Skipped for people who ask for less motion. */
+    const chat = document.getElementById('ai-demo');
+    if (chat && 'IntersectionObserver' in window) {
+        const qEl = document.getElementById('aiQ');
+        const aEl = document.getElementById('aiA');
+        const srcs = Array.from(document.querySelectorAll('#aiSrc li'));
+        const facts = Array.from(document.querySelectorAll('.fact'));
+        const question = qEl.textContent.trim();
+        const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let timers = [];
+        const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+
+        const play = () => {
+            timers.forEach(clearTimeout); timers = [];
+            facts.forEach(f => f.classList.remove('lit'));
+            if (calm) return;
+            chat.classList.add('playing');
+            aEl.classList.remove('on');
+            srcs.forEach(li => li.classList.remove('on'));
+            qEl.textContent = '';
+            qEl.classList.add('typing');
+            let t = 300;
+            for (let i = 1; i <= question.length; i++) {
+                later(() => { qEl.textContent = question.slice(0, i); }, t);
+                t += 26;
+            }
+            later(() => { qEl.classList.remove('typing'); }, t);
+            t += 500;
+            later(() => aEl.classList.add('on'), t);
+            t += 900;
+            srcs.forEach(li => {
+                later(() => {
+                    li.classList.add('on');
+                    facts.forEach(f => f.classList.toggle('lit', f.dataset.fact === li.dataset.fact));
+                }, t);
+                t += 1100;
+            });
+            later(() => facts.forEach(f => f.classList.remove('lit')), t + 900);
+        };
+
+        const seen = new IntersectionObserver((entries) => {
+            if (entries.some(e => e.isIntersecting)) { play(); seen.disconnect(); }
+        }, { threshold: 0.45 });
+        seen.observe(chat);
+        const replay = document.getElementById('aiReplay');
+        if (calm) replay.hidden = true;
+        else replay.addEventListener('click', play);
+    }
 });

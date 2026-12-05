@@ -17,11 +17,19 @@ The public site for Barrie Workflow Automation (BWA), a Barrie, Ontario web busi
 - `sitemap.xml`, `robots.txt`, `llms.txt`
 - `james-walsh.vcf`: contact card behind the QR code
 - `assets/`: logo, favicons, social image
+- `assets/fonts/`: Inter and Fraunces, stored on the site (no Google Fonts request). Both are free under the SIL Open Font License; the licence files sit beside them.
 
 ## Contact form
 `script.js` posts to **Web3Forms** (free plan, 250 submissions a month) with the access key for the "Barrie Web Automation" form. The key is meant to be public. If a send fails, the button shows the email and phone instead.
 
 ## Prices (Nov 2026)
-Website $500 setup + $100/mo. Website + Booking or Ordering $750 setup + $150/mo. Month to month, no HST charged (not registered). If prices change, update `index.html` (pricing section, form options, JSON-LD), `prices.html`, `faq.html` and `llms.txt` together.
+Website $500 setup + $100/mo. Website + Booking or Ordering $750 setup + $150/mo. Month to month, no HST charged (not registered). If prices change, update `index.html` (pricing section, price builder labels, form options, JSON-LD), `script.js` (the price builder's `PLANS`, `LOGO` and `HOURLY`), `prices.html`, `faq.html` and `llms.txt` together.
 
 `netlify.toml` is left over from an earlier host and isn't used.
+
+## Look and demos (premium refresh, Dec 2026)
+- Serif headlines (Fraunces), Inter for body text, gold as an accent only. The refresh styles are the last block of `styles.css`.
+- The phone in the hero is drawn in HTML and CSS (no image). It shows **Tall Pine Bakehouse**, a made-up shop, always labelled "Demo".
+- Showroom ("Miss a call. Keep the job."): the missed-call text on the BWA line is real; the reply bubble is labelled as an example.
+- "How AI finds a business" is an illustrated example. Its words are in the page; `script.js` only animates them.
+- Rules: no made-up stats, reviews or case studies, and no real business names without written permission.
