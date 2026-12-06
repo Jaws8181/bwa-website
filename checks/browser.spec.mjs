@@ -96,7 +96,7 @@ test.describe('price builder', () => {
                         await expect(page.locator('#bStart'), label + ': to get started').toHaveText(money(start));
                         await expect(page.locator('#bMonth'), label + ': each month').toHaveText(money(plan.monthly));
                         await expect(page.locator('#bYear'), label + ': first year').toHaveText(money(year));
-                        const lines = await page.locator('#bLines').innerText();
+                        const lines = await page.locator('#bLines').textContent();
                         expect(lines.includes('quoted'), label + ': custom tool line').toBe(custom);
                         if (hours) expect(lines, label + ': extra changes line').toContain(money(hours * PRICES.hourly));
                         combos++;
@@ -112,16 +112,17 @@ test.describe('price builder', () => {
         expect(combos).toBe(PRICES.plans.length * 2 * 2 * (PRICES.maxHours + 1));
     });
 
-    test('on a phone it starts closed and opens from its button', async ({ browser }) => {
-        const context = await browser.newContext({ viewport: SIZES.phone });
-        const page = await context.newPage();
+});
+
+test.describe('price builder on a phone', () => {
+    test.use({ viewport: SIZES.phone });
+    test('starts closed and opens from its button', async ({ page }) => {
         await page.goto('/');
         await page.locator('#builderToggle').scrollIntoViewIfNeeded();
         await expect(page.locator('#builderPanel')).toBeHidden();
         await page.locator('#builderToggle').click();
         await expect(page.locator('#builderPanel')).toBeVisible();
         await expect(page.locator('#bStart')).toHaveText(money(PRICES.plans[0].setup));
-        await context.close();
     });
 });
 

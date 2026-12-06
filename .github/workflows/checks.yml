@@ -51,7 +51,8 @@ jobs:
         working-directory: checks
         run: npx playwright test
 
+      # Also runs on any push whose message contains [speed].
       - name: Speed floor (Sundays, or when run by hand)
-        if: ${{ !cancelled() && (github.event.schedule == '0 10 * * 0' || github.event_name == 'workflow_dispatch') }}
+        if: ${{ !cancelled() && (github.event.schedule == '0 10 * * 0' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[speed]')) }}
         working-directory: checks
         run: node speed.mjs
