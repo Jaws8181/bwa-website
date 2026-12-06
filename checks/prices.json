@@ -1,0 +1,10 @@
+{
+  "currency": "CAD",
+  "plans": [
+    { "key": "website", "name": "Website", "setup": 500, "monthly": 100 },
+    { "key": "booking", "name": "Website + Booking or Ordering", "setup": 750, "monthly": 150 }
+  ],
+  "logo": 150,
+  "hourly": 50,
+  "maxHours": 10
+}

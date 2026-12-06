@@ -1,0 +1,15 @@
+{
+  "name": "bwabarrie-site-checks",
+  "private": true,
+  "type": "module",
+  "description": "Automatic checks for bwabarrie.ca. The quick tier (live.mjs) needs nothing installed; these two packages are for the browser tier and the weekly speed check.",
+  "scripts": {
+    "quick": "node live.mjs --dir",
+    "browser": "playwright test",
+    "speed": "node speed.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "lighthouse": "13.7.0"
+  }
+}

@@ -1,3 +1,14 @@
+# Sent with every page and file.
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
 # The demo shops are made up: keep them out of search results.
 /demo/*
+  X-Robots-Tag: noindex, nofollow
+
+# The site's automatic checks live in /checks/. They are not pages: keep them out of search results.
+/checks/*
   X-Robots-Tag: noindex, nofollow

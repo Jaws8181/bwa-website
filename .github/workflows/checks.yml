@@ -1,0 +1,57 @@
+# Automatic checks for bwabarrie.ca. See README.md, "Checks".
+# Runs on every push (against that branch's preview link, or the live site for main),
+# every night against the live site, and on Sundays with the speed check added.
+name: Site checks
+
+on:
+  push:
+    branches: ['**']
+  schedule:
+    - cron: '30 9 * * *'   # nightly, 4:30am Toronto in winter (5:30am in summer)
+    - cron: '0 10 * * 0'   # Sundays: the same checks plus the speed floor
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Site checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce   # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Check the files in this push
+        run: node checks/live.mjs --dir
+
+      - name: Check the address (waits for Cloudflare to deploy this push)
+        if: ${{ !cancelled() }}
+        run: node checks/live.mjs --url auto --wait 600
+
+      - name: Install the browser
+        if: ${{ !cancelled() }}
+        working-directory: checks
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Check in a browser, phone and desktop
+        if: ${{ !cancelled() }}
+        working-directory: checks
+        run: npx playwright test
+
+      - name: Speed floor (Sundays, or when run by hand)
+        if: ${{ !cancelled() && (github.event.schedule == '0 10 * * 0' || github.event_name == 'workflow_dispatch') }}
+        working-directory: checks
+        run: node speed.mjs

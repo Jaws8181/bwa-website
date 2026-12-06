@@ -1,0 +1,30 @@
+# Lines that must never appear on the site. One rule per line:
+#   pattern :: why
+# The pattern is a regular expression, upper and lower case treated the same.
+# A rule that starts with "site:" is skipped on the made-up demo shops under /demo/.
+# A rule that starts with "pages:" looks only at what visitors and search tools read (pages, text files), not code.
+# A line that starts with "allow:" is one exact sentence that is fine as written; change a word of it and it is looked at again.
+# This list is public. Private rules live outside this repo and are passed in with --banned-file.
+
+(#1|number one|no\. ?1) (on|in) google :: no ranking promises
+rank(ed|s|ing)? (first|#1|number one|higher|at the top) :: no ranking promises
+(first|front) page of google :: no ranking promises
+top of google :: no ranking promises
+guaranteed? (rankings?|leads|results|traffic|sales) :: no ranking promises
+(get|be|you're|you are|gets you) found on google :: reads as a ranking promise
+across ontario :: local first: Barrie and Simcoe County only
+\band beyond\b :: local first: Barrie and Simcoe County only
+world-?wide|nation-?wide|across canada :: local first: Barrie and Simcoe County only
+site: \bblog(s|ging)?\b :: blog posts are not a BWA service
+square \(free\) or jobber :: Jobber is not free
+(free|no[- ]cost) jobber|jobber \(free\)|jobber is free :: Jobber is not free
+\d+ ?% off|half[- ]price|half off :: no fake discounts
+limited[- ]time|regular price|\bwas \$\d|launch (price|discount|special) :: no fake discounts
+pages: barrie web automation :: old business name
+pages: barriewebautomation :: old domain
+88\.50 :: retired June price
+site: unlimited (updates|changes|edits|revisions|support) :: not offered
+site: same[- ]day (support|service|turnaround|changes|updates) :: not offered
+site: social media management :: not offered
+
+allow: Nobody can promise you'll be named or ranked first, and we won't.
