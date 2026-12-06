@@ -13,10 +13,20 @@ const FLOORS = { performance: 90, accessibility: 95, 'best-practices': 95, seo: 
 const url = targetUrl() + '/';
 const isLive = new URL(url).hostname === 'bwabarrie.ca';
 const runs = [];
-for (let i = 0; i < 3; i++) {
-    const out = execFileSync(path.join(HERE, 'node_modules/.bin/lighthouse'), [url, '--quiet', '--output=json', '--output-path=stdout',
+function lighthouse() {
+    return execFileSync(path.join(HERE, 'node_modules/.bin/lighthouse'), [url, '--quiet', '--output=json', '--output-path=stdout',
         '--only-categories=' + Object.keys(FLOORS).join(','), '--chrome-flags=--headless=new --no-sandbox'],
         { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: { ...process.env, CHROME_PATH: process.env.CHROME_PATH || chromium.executablePath() } });
+}
+for (let i = 0; i < 3; i++) {
+    let out;
+    try { out = lighthouse(); } catch (first) {
+        try { out = lighthouse(); } catch (err) {
+            console.log('Lighthouse could not run (this is the tool failing, not a slow site): ' + String(err.message).split('\n')[0]);
+            if (process.env.GITHUB_ACTIONS) console.log('::error title=Check 19: speed floor::Lighthouse could not run; this is the tool failing, not a slow site');
+            process.exit(1);
+        }
+    }
     const cats = JSON.parse(out).categories;
     runs.push(Object.fromEntries(Object.keys(FLOORS).map((k) => [k, Math.round(cats[k].score * 100)])));
     console.log('run ' + (i + 1) + ': ' + JSON.stringify(runs[i]));

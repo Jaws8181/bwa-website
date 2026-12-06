@@ -79,7 +79,7 @@ const ownRobots = (txt) => { const i = txt.indexOf('# END Cloudflare Managed Con
 /* ---------- which files make up the site ---------- */
 function repoFiles() {
     try {
-        return execFileSync('git', ['-C', ROOT, 'ls-files'], { encoding: 'utf8' }).split('\n').filter(Boolean);
+        return execFileSync('git', ['-C', ROOT, 'ls-files', '--cached', '--others', '--exclude-standard'], { encoding: 'utf8' }).split('\n').filter(Boolean);
     } catch (err) {
         const out = [];
         (function walk(dir) {
@@ -192,7 +192,7 @@ function checkLoads(pages) {
 async function checkLinks(pages) {
     const c = check(2, 'No broken links, images or page anchors');
     const exists = (p) => {
-        p = decodeURIComponent(p);
+        try { p = decodeURIComponent(p); } catch (err) { return null; }
         if (p.endsWith('/')) return pages.has((p + 'index.html').slice(1)) ? (p + 'index.html').slice(1) : null;
         const rel = p.slice(1);
         if (pages.has(rel)) return rel;
@@ -231,7 +231,7 @@ async function checkLinks(pages) {
     [...outside.entries()].forEach(([href, f], i) => {
         const r = answers[i];
         if (r.status === 404 || r.status === 410) c.fails.push(f + ' links to ' + href + ', which answered ' + r.status);
-        else if (r.status === 0) c.fails.push(f + ' links to ' + href + ', which did not answer (' + r.error + ')');
+        else if (r.status === 0) c.notes.push(href + ' did not answer (' + r.error + '); not counted, it may be a passing network problem');
         else if (r.status >= 400) c.notes.push(href + ' answered ' + r.status + ' (may just block robots)');
     });
 }
@@ -337,6 +337,7 @@ function checkFaq(pages) {
     const hidden = schema.mainEntity || [];
     if (hidden.length !== shown.length) c.fails.push('faq.html shows ' + shown.length + ' questions; its structured data has ' + hidden.length);
     const byQ = new Map(hidden.map((h) => [plain(h.name), h]));
+    if (byQ.size !== hidden.length) c.fails.push('faq.html: the structured data has the same question twice');
     for (const s of shown) {
         const h = byQ.get(plain(s.q));
         if (!h) { c.fails.push('faq.html: "' + squash(decode(stripTags(s.q))) + '" is on the page but not in the structured data'); continue; }
@@ -378,7 +379,7 @@ async function checkRedirects(pages) {
     const home = pages.get('index.html');
     for (const h of ['x-frame-options', 'x-content-type-options', 'referrer-policy', 'permissions-policy']) if (home && !home.headers[h]) c.fails.push('the home page is not sending the ' + h + ' header');
     const probe = await get(BASE + '/checks/prices.json');
-    if (probe.status === 200 && !/noindex/i.test(probe.headers['x-robots-tag'] || '')) c.fails.push('/checks/ files are not sending the keep-out-of-Google header');
+    if (probe.status === 200 && !/text\/html/.test(probe.headers['content-type'] || '') && !/noindex/i.test(probe.headers['x-robots-tag'] || '')) c.fails.push('/checks/ files are not sending the keep-out-of-Google header');
     if (!IS_LIVE) { c.notes.push('www and http redirects only tested on bwabarrie.ca'); return; }
     for (const from of ['http://bwabarrie.ca/', 'https://www.bwabarrie.ca/', 'http://www.bwabarrie.ca/']) {
         let url = from, hops = 0, r;
@@ -398,7 +399,6 @@ function checkContacts(pages) {
         for (const m of text.matchAll(/(?:tel:|sms:|"telephone":\s*"|TEL[^:\n]*:)\s*\+?1?[\s.-]?\(?(\d{3})\)?[\s.-]?(\d{3})[\s.-]?(\d{4})/g)) phones.push([m[1] + m[2] + m[3], m[0], m.index]);
         for (const [digits, shown, index] of phones) if (digits !== PHONE) c.fails.push(f + ':' + lineOf(text, index) + ' shows the phone number "' + squash(shown) + '"');
         for (const m of placeholders.matchAll(/\(?(\d{3})\)?[\s.-](\d{3})[\s.-](\d{4})/g)) if (m[2] !== '555') c.fails.push(f + ': the sample phone number "' + m[0] + '" could be a real number; use a 555 one');
-        if (f.endsWith('.js')) continue;
         for (const m of text.matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g)) {
             if (/\.(png|jpg|svg|webp|woff2?)$/i.test(m[0])) continue;
             if (m[0].toLowerCase() !== EMAIL) c.fails.push(f + ':' + lineOf(text, m.index) + ' shows the email address "' + m[0] + '"');

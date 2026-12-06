@@ -60,3 +60,6 @@ Everything in this repo is public and is served by the site, so nothing private 
 - **Speed** (`checks/speed.mjs`, Lighthouse): weekly floor for the home page on a phone.
 
 A change is ready to go live only when its branch's run is green.
+
+GitHub switches off the nightly schedule after 60 days with no pushes to this repo, without saying so. If the
+Actions tab shows no run in the last two days, re-enable the workflow there.

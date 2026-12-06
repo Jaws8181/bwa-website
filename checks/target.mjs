@@ -1,6 +1,8 @@
 // Which address the checks should look at.
 // main -> the live site. Any other branch -> that branch's Cloudflare preview link.
 // CHECK_URL overrides both.
+import { pathToFileURL } from 'node:url';
+
 export function targetUrl(env = process.env) {
     if (env.CHECK_URL) return env.CHECK_URL.replace(/\/+$/, '');
     const branch = env.GITHUB_REF_NAME || 'main';
@@ -9,4 +11,4 @@ export function targetUrl(env = process.env) {
     return 'https://' + slug + '.bwa-website.pages.dev';
 }
 
-if (import.meta.url === 'file://' + process.argv[1]) console.log(targetUrl());
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) console.log(targetUrl());
