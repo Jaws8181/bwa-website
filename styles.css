@@ -743,3 +743,11 @@ h1 { font-size: clamp(2.4rem, 5.6vw, 3.9rem); }
 
 
 #how .step__num { background: var(--bg-band); }
+
+/* ----------------------------- Dec 2026 trust lines ---------------------- */
+.promise { margin-top: 28px; padding: 22px 24px; border: 1px solid var(--gold-border); border-radius: var(--radius-sm); display: grid; gap: 8px; }
+.promise h3 { font-size: 1.25rem; }
+.promise p { color: var(--silver); max-width: 62ch; }
+.promise a, .form-note a { color: var(--gold); text-decoration: underline; }
+.form-note { margin-top: 14px; font-size: 0.85rem; color: var(--silver-dim); }
+
