@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ask for a Google review | Tall Pine Bakehouse</title>
+    <meta name="description" content="A page for the owner of Tall Pine Bakehouse: two taps to ask a customer for an honest Google review.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta name="apple-mobile-web-app-title" content="Ask for a review">
+    <meta name="theme-color" content="#1F3D2B">
+    <style>:root{--bg:#F6F1E7;--ink:#1c1c1a;--accent:#1F3D2B;--soft:#ECE5D6;--muted:#5f5b52;--on-accent:#ffffff}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:34rem;margin:0 auto;padding:0 20px}
+.demobar{background:#1A1A1A;color:#f4f1ea;font-size:.85rem}
+.demobar .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+.demobar p{margin:0}.demobar strong{color:#D4A017}.demobar a{color:#f4f1ea;white-space:nowrap}
+main{padding:28px 0 8px}
+.eyebrow{margin:0 0 6px;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{margin:0 0 10px;font-size:1.9rem;line-height:1.12;letter-spacing:-.01em}
+h2{margin:0 0 8px;font-size:1.1rem}
+p{margin:0 0 14px}
+.lead{color:var(--muted)}
+.note{margin:22px 0 18px}
+.note figcaption,.label{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.bubble{margin:0;padding:14px 16px;background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:18px 18px 18px 4px;overflow-wrap:anywhere}
+.actions{display:grid;gap:10px;margin:0 0 8px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 22px;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-family:inherit;font-weight:600;font-size:1.05rem;line-height:1;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn--solid{background:var(--accent);color:var(--on-accent)}
+.btn--quiet{border-color:transparent;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.btn:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#copied{margin:0;text-align:center;color:var(--muted)}
+details{margin:14px 0;padding:12px 16px;background:var(--soft);border-radius:14px}
+summary{font-weight:600;cursor:pointer}
+details>*:not(summary){margin-top:10px}
+pre{margin:0;padding:14px 16px;background:#fff;border-radius:12px;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.rules{margin:26px 0 8px}
+.rules ul{margin:0;padding-left:1.2em}.rules li{margin:0 0 6px}
+.quiet{color:var(--muted);font-size:.95rem}
+.card{margin:26px 0 0;padding:18px;background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:16px}
+.card .btn{margin-top:4px}
+footer{padding:22px 0 34px;font-size:.85rem;color:var(--muted);text-align:center}
+footer a,.quiet a{color:inherit}
+@media (min-width:36rem){main{padding-top:44px}h1{font-size:2.3rem}}</style>
+</head>
+<body data-site="tall-pine-review" data-demo="1" data-kind="review">
+<aside class="demobar" aria-label="About this demo">
+    <div class="wrap">
+        <p><strong>Demo.</strong> Tall Pine Bakehouse is made up. This is the free review page BWA makes for local shops.</p>
+        <a href="/#showroom">&larr; Back to BWA</a>
+    </div>
+</aside>
+<main>
+    <div class="wrap">
+        <p class="eyebrow">Tall Pine Bakehouse</p>
+        <h1>Ask for a Google review</h1>
+        <p class="lead">Tap a button. Your own messages open with this note ready. Pick the customer and press send.</p>
+        <figure class="note">
+            <figcaption>The text your customer gets</figcaption>
+            <p class="bubble" id="noteText">Hi, it&#x27;s Sam from Tall Pine Bakehouse. Thanks for coming in. If you have a minute, an honest Google review really helps us: https://bwabarrie.ca/demo/review-link Reply STOP and I won&#x27;t ask again.</p>
+        </figure>
+        <div class="actions">
+            <a class="btn btn--solid" id="askText" href="sms:?&amp;body=Hi%2C%20it%27s%20Sam%20from%20Tall%20Pine%20Bakehouse.%20Thanks%20for%20coming%20in.%20If%20you%20have%20a%20minute%2C%20an%20honest%20Google%20review%20really%20helps%20us%3A%20https%3A%2F%2Fbwabarrie.ca%2Fdemo%2Freview-link%20Reply%20STOP%20and%20I%20won%27t%20ask%20again.">Ask by text</a>
+            <a class="btn" id="askEmail" href="mailto:?subject=A%20quick%20favour%20from%20Tall%20Pine%20Bakehouse&amp;body=Hi%2C%0D%0A%0D%0AThanks%20for%20coming%20in.%20If%20you%20have%20a%20minute%2C%20an%20honest%20Google%20review%20really%20helps%20us%3A%0D%0Ahttps%3A%2F%2Fbwabarrie.ca%2Fdemo%2Freview-link%0D%0A%0D%0ASam%0D%0ATall%20Pine%20Bakehouse%0D%0A%28705%29%20300-2404%0D%0A%0D%0AIf%20you%27d%20rather%20not%20get%20emails%20like%20this%2C%20just%20reply%20and%20say%20so.">Ask by email</a>
+            <button type="button" class="btn btn--quiet" id="copyNote" hidden>Copy the note</button>
+            <p id="copied" role="status" hidden></p>
+        </div>
+        <details>
+            <summary>See the email version</summary>
+            <p class="label">Subject</p>
+            <pre id="emailSubject">A quick favour from Tall Pine Bakehouse</pre>
+            <p class="label">Message</p>
+            <pre id="emailText">Hi,
+
+Thanks for coming in. If you have a minute, an honest Google review really helps us:
+https://bwabarrie.ca/demo/review-link
+
+Sam
+Tall Pine Bakehouse
+(705) 300-2404
+
+If you&#x27;d rather not get emails like this, just reply and say so.</pre>
+        </details>
+        <section class="rules" aria-labelledby="rules">
+            <h2 id="rules">Four rules</h2>
+            <ul>
+                <li>Ask everyone, not just the happy ones.</li>
+                <li>Never offer anything for a review.</li>
+                <li>Never ask for 5 stars. Ask for an honest review.</li>
+                <li>Only send this to people who bought from you in the last 2 years. If someone says stop, don&rsquo;t ask them again.</li>
+            </ul>
+        </section>
+        <details>
+            <summary>Put this page on your home screen</summary>
+            <p><b>iPhone:</b> tap Share, then Add to Home Screen.</p>
+            <p><b>Android:</b> tap the three dots, then Add to Home screen.</p>
+        </details>
+        <p class="quiet">This page stores nothing. Your customers&rsquo; names and numbers never leave your phone.</p>
+        <section class="card" aria-labelledby="whatThis">
+            <h2 id="whatThis">What this is</h2>
+            <p>A free page Barrie Workflow Automation makes for a local shop: your name, your own Google review link, on your own phone. It costs nothing and it stores nothing.</p>
+            <p class="quiet">This one is a demo. Tall Pine Bakehouse is made up, so the link in its note opens a demo page, not Google.</p>
+            <a class="btn btn--solid" href="https://bwabarrie.ca/#contact">Ask BWA for yours</a>
+        </section>
+    </div>
+</main>
+<footer>
+    <div class="wrap">Demo. Free tool made by <a href="https://bwabarrie.ca">Barrie Workflow Automation</a> &middot; bwabarrie.ca</div>
+</footer>
+<script>
+(function () {
+    var HOME = 'https://bwabarrie.ca';
+    var note = document.getElementById('noteText'), mail = document.getElementById('emailText');
+    var byText = document.getElementById('askText'), byEmail = document.getElementById('askEmail');
+    if (location.protocol.indexOf('http') === 0 && location.origin !== HOME) {
+        [note, mail].forEach(function (el) { el.textContent = el.textContent.split(HOME).join(location.origin); });
+        [byText, byEmail].forEach(function (a) { a.setAttribute('href', a.getAttribute('href').split(encodeURIComponent(HOME)).join(encodeURIComponent(location.origin))); });
+    }
+    var copy = document.getElementById('copyNote'), copied = document.getElementById('copied');
+    if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+    copy.hidden = false;
+    copy.addEventListener('click', function () {
+        navigator.clipboard.writeText(note.textContent).then(function () {
+            copied.textContent = 'Copied. Paste it wherever you talk to your customers.';
+            copied.hidden = false;
+        }, function () {
+            copied.textContent = 'Could not copy. Press and hold the note to copy it.';
+            copied.hidden = false;
+        });
+    });
+})();
+</script>
+</body>
+</html>

@@ -219,3 +219,49 @@ test.describe('demo shop', () => {
         await expect(page.locator('#notice')).toBeHidden();
     });
 });
+
+/* ---- check 23: the free review page, the way an owner uses it on a phone ---- */
+test.describe('review page demo', () => {
+    test.use({ viewport: SIZES.phone, permissions: ['clipboard-read', 'clipboard-write'] });
+    test('both buttons carry the note, Copy works, nothing is stored or fetched', async ({ page, baseURL }) => {
+        const home = new URL(baseURL).origin;
+        const elsewhere = [];
+        page.on('request', (r) => { const u = new URL(r.url()); if (/^https?:$/.test(u.protocol) && u.origin !== home && !NOISE.test(r.url())) elsewhere.push(r.url()); });
+        await page.goto('/demo/review');
+        await expect(page.locator('body')).toHaveAttribute('data-demo', '1');
+        await expect(page.locator('.demobar')).toContainText('Demo');
+
+        const note = await page.locator('#noteText').textContent();
+        expect(note).toContain('Tall Pine Bakehouse');
+        expect(note).toContain('an honest Google review');
+        expect(note).toContain("Reply STOP and I won't ask again.");
+        expect(note).not.toMatch(/\bstars?\b|discount|gift|\bfree\b|\bmention\b/i);
+        // the made-up link follows the page, so on a preview address it never points at a page that isn't there
+        const link = (note.match(/https?:\/\/\S+/g) || []);
+        expect(link).toEqual([home + '/demo/review-link']);
+
+        const sms = await page.locator('#askText').getAttribute('href');
+        expect(sms.startsWith('sms:?&body=')).toBe(true);
+        expect(decodeURIComponent(sms.slice('sms:?&body='.length))).toBe(note);
+        const mail = await page.locator('#askEmail').getAttribute('href');
+        const parts = /^mailto:\?subject=([^&]*)&body=([^&]*)$/.exec(mail);
+        expect(parts, 'the email button has no address filled in').not.toBeNull();
+        expect(decodeURIComponent(parts[1])).toBe(await page.locator('#emailSubject').textContent());
+        expect(decodeURIComponent(parts[2]).replace(/\r\n/g, '\n')).toBe(await page.locator('#emailText').textContent());
+
+        await page.locator('#copyNote').click();
+        await expect(page.locator('#copied')).toContainText('Copied');
+        expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(note);
+
+        await expect(page.locator('form, input, select, textarea')).toHaveCount(0);       // no "how did we do?" gate
+        expect(await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie])).toEqual([0, 0, '']);
+        expect(elsewhere, 'the page asked another site for something').toEqual([]);
+
+        await page.goto(new URL(link[0]).pathname);                                         // where the customer would land
+        await expect(page.locator('h1')).toContainText('where your customer would land');
+        await expect(page.locator('.demobar')).toContainText('Demo');
+        await page.locator('a', { hasText: 'Back to the review page' }).click();
+        await expect(page).toHaveURL(/\/demo\/review(\.html)?$/);
+    });
+});
+

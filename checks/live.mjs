@@ -183,10 +183,10 @@ function checkLoads(pages) {
         if (f !== 'index.html' && t === homeTitle) c.fails.push(urlPath(f) + ' shows the home page, not its own page');
         if (!isDemo(f)) { if (seen.has(t)) c.fails.push(f + ' and ' + seen.get(t) + ' have the same title'); seen.set(t, f); }
     }
-    for (const want of ['index.html', 'prices.html', 'faq.html', 'privacy.html', 'terms.html', 'llms.txt', 'sitemap.xml', 'robots.txt', 'james-walsh.vcf', 'styles.css', 'script.js', 'demo/index.html', 'demo/order.html', 'demo/owner.html'])
+    for (const want of ['index.html', 'prices.html', 'faq.html', 'privacy.html', 'terms.html', 'llms.txt', 'sitemap.xml', 'robots.txt', 'james-walsh.vcf', 'styles.css', 'script.js', 'demo/index.html', 'demo/order.html', 'demo/owner.html', 'demo/review.html', 'demo/review-link.html'])
         if (!pages.has(want)) c.fails.push(want + ' is missing from the site');
     const demos = files.filter((f) => isDemo(f) && isHtml(f)).length;
-    if (demos < 22) c.fails.push('only ' + demos + ' demo pages found; there were 22');
+    if (demos < 24) c.fails.push('only ' + demos + ' demo pages found; there were 24');
 }
 
 async function checkLinks(pages) {
@@ -367,6 +367,62 @@ function checkDemos(pages) {
     if (sm && /\/demo\b/.test(sm.text)) c.fails.push('sitemap.xml lists a demo page');
     const headers = disk.has('_headers') ? disk.get('_headers').toString('utf8') : '';
     for (const dir of ['/demo/*', '/checks/*']) if (!new RegExp(dir.replace(/[/*]/g, '\\$&') + '\\s*\\n\\s+X-Robots-Tag:\\s*noindex').test(headers)) c.fails.push('_headers has no keep-out-of-Google rule for ' + dir);
+}
+
+// The free "ask for a Google review" page. Its note is fixed on purpose: Google bars asking for stars,
+// rewards or particular words, and asking only happy customers; the anti-spam law wants the sender
+// named and a free way to stop. The page itself must store nothing and load nothing.
+const REVIEW_STEER = /\bstars?\b|[★⭐]|\bdiscounts?\b|\bgifts?\b|\bfree\b|\bcoupons?\b|\d\s?%|\bpercent\b|\bprizes?\b|\bdraws?\b|\bcontests?\b|\brewards?\b|\bwin\b|\bentered\b|\bpositive\b|\b(?:good|great|nice|glowing)\s+review|\bmention\b|\btell (?:them|people|everyone)\b|\bsay (?:that|how)\b|\bif you (?:were|are) happy\b|\bhappy with\b/i;
+function checkReviewPage(pages) {
+    const c = check(22, 'The review-request demo: both buttons carry the exact note, the note stays clean, the page stores and loads nothing');
+    const f = 'demo/review.html', p = pages.get(f);
+    if (!p || !p.text) { c.fails.push(f + ' is missing'); return; }
+    const html = p.text;
+    const inner = (id) => { const m = new RegExp('<[a-z]+[^>]*\\bid="' + id + '"[^>]*>([\\s\\S]*?)</(?:p|pre)>').exec(html); return m ? decode(m[1]) : null; };
+    const href = (id) => { const m = new RegExp('<a[^>]*\\bid="' + id + '"[^>]*\\bhref="([^"]*)"').exec(html); return m ? decode(m[1]) : null; };
+    const note = inner('noteText'), email = inner('emailText'), subject = inner('emailSubject'), sms = href('askText'), mail = href('askEmail');
+    if ([note, email, subject, sms, mail].some((x) => x === null)) { c.fails.push(f + ' has lost its note, its email version or one of its two buttons'); return; }
+    const un = (s) => { try { return decodeURIComponent(s); } catch (err) { return null; } };
+    const smsBody = /^sms:\?&body=([^&]*)$/.exec(sms);
+    if (!smsBody) c.fails.push(f + ': the "Ask by text" button is not a plain text-message link with one note in it');
+    else if (un(smsBody[1]) !== note) c.fails.push(f + ': the "Ask by text" button does not carry the note shown on the page, word for word');
+    const mailParts = /^mailto:\?subject=([^&]*)&body=([^&]*)$/.exec(mail);
+    if (!mailParts) c.fails.push(f + ': the "Ask by email" button is not a plain email link with no address filled in');
+    else {
+        if (un(mailParts[1]) !== subject) c.fails.push(f + ': the "Ask by email" button does not carry the subject shown on the page');
+        if ((un(mailParts[2]) || '').replace(/\r\n/g, '\n') !== email) c.fails.push(f + ': the "Ask by email" button does not carry the email shown on the page, word for word');
+    }
+    const shop = (/<p class="eyebrow">([^<]*)<\/p>/.exec(html) || [])[1];
+    const demoLink = SITE + '/demo/review-link';
+    for (const [what, text, stop] of [['text', note, "Reply STOP and I won't ask again."], ['email', email, "If you'd rather not get emails like this, just reply and say so."]]) {
+        if (!shop || !text.includes(decode(shop))) c.fails.push(f + ': the ' + what + ' note does not name the business');
+        if (!text.includes(stop)) c.fails.push(f + ': the ' + what + ' note has lost its "how to stop" line');
+        if (!/\bhonest Google review\b/.test(text)) c.fails.push(f + ': the ' + what + ' note must ask for an honest Google review');
+        const steer = REVIEW_STEER.exec(text);
+        if (steer) c.fails.push(f + ': the ' + what + ' note says "' + steer[0] + '"; it must not mention stars, rewards or what to write');
+        const links = text.match(/(?:https?:\/\/|www\.)\S+/gi) || [];
+        if (links.length !== 1 || links[0] !== demoLink) c.fails.push(f + ': the ' + what + ' note must carry one link, the demo link ' + demoLink);
+        if (what === 'text' && /[^\x20-\x7e]/.test(text)) c.fails.push(f + ': the text note has a character that is not on a plain keyboard');
+    }
+    if (!pages.has('demo/review-link.html')) c.fails.push('the note links to /demo/review-link, which is not on the site');
+    // no "how did we do?" gate, nothing to fill in
+    if (/<(?:form|input|select|textarea)\b/i.test(html)) c.fails.push(f + ' has a form or a field; it must only open the owner\'s own messages');
+    if (/how did we do|rate (?:us|your)|were you happy|thumbs/i.test(visible(html))) c.fails.push(f + ' reads like a "how did we do?" screen; everyone gets the same ask');
+    // one file: nothing loaded from anywhere, nothing kept
+    for (const g of [f, 'demo/review-link.html']) {
+        const t = pages.has(g) ? pages.get(g).text : '';
+        if (/<(?:link\b[^>]*rel="(?:stylesheet|preload|preconnect|dns-prefetch)|script\b[^>]*\bsrc=|img\b|iframe\b|video\b|audio\b|object\b|embed\b)/i.test(t) || /@import|url\(/i.test(t)) c.fails.push(g + ' loads another file; the review page must be one file with nothing fetched');
+        if (/localStorage|sessionStorage|document\.cookie|indexedDB|fetch\(|XMLHttpRequest|sendBeacon|WebSocket|new Image/.test(t)) c.fails.push(g + ' has code that could keep or send something; the review page stores and sends nothing');
+        for (const m of t.matchAll(/<a[^>]*\bhref="([^"]*)"/g)) {
+            const h = decode(m[1]);
+            if (/^(?:sms:|mailto:)/.test(h)) { if (g !== f) c.fails.push(g + ' has a message link'); continue; }
+            let u; try { u = new URL(h, SITE + urlPath(g)); } catch (err) { continue; }
+            if (u.hostname !== 'bwabarrie.ca') c.fails.push(g + ' links to ' + u.hostname + '; a demo page links only within bwabarrie.ca');
+        }
+    }
+    const seen = visible(html);
+    for (const line of ['Ask everyone, not just the happy ones.', 'Never offer anything for a review.', 'Never ask for 5 stars.', 'bought from you in the last 2 years', 'This page stores nothing.'])
+        if (!seen.includes(line)) c.fails.push(f + ' no longer tells the owner: "' + line + '"');
 }
 
 async function checkRedirects(pages) {
@@ -580,6 +636,7 @@ await checkLinks(pages);
 checkPrices(pages, PRICES);
 checkFaq(pages);
 checkDemos(pages);
+checkReviewPage(pages);
 await checkRedirects(pages);
 checkContacts(pages);
 checkBanned(pages, 9, 'No banned lines (public list)', path.join(ROOT, 'checks/banned.txt'), false);
