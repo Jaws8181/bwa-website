@@ -77,6 +77,7 @@ for (const [size, viewport] of Object.entries(SIZES)) {
 // Runs in the page. For each piece of text: its colour over what is really behind it must reach the WCAG AA ratio
 // (4.5 to 1, or 3 to 1 for large text), and it must be bigger than 10 px. Skipped: text over a picture or gradient
 // (can't be judged this way) and switched-off controls (exempt). Fade-ins are judged at their finished colour.
+// Not covered: text drawn by CSS (::before / ::after) and placeholder text. Run WAVE on a page when those change.
 function readability() {
     const parse = (c) => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; };
     const over = (top, under) => ({ r: top.r * top.a + under.r * (1 - top.a), g: top.g * top.a + under.g * (1 - top.a), b: top.b * top.a + under.b * (1 - top.a), a: 1 });

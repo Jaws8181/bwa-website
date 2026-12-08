@@ -574,7 +574,7 @@ function checkLabels(pages) {
         }
         for (const m of html.matchAll(/<(input|select|textarea)\b([^>]*)>/gi)) {
             const attrs = m[2];
-            const attr = (name) => { const a = new RegExp('\\b' + name + '="([^"]*)"', 'i').exec(attrs); return a ? a[1].trim() : ''; };
+            const attr = (name) => { const a = new RegExp('(?:^|\\s)' + name + '="([^"]*)"', 'i').exec(attrs); return a ? a[1].trim() : ''; };
             const type = (attr('type') || 'text').toLowerCase();
             if (m[1].toLowerCase() === 'input' && ['hidden', 'submit', 'button', 'reset', 'image'].includes(type)) continue;
             if (attr('aria-label') || attr('aria-labelledby') || attr('title')) continue;
