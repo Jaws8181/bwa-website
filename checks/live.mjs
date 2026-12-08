@@ -186,7 +186,7 @@ function checkLoads(pages) {
     for (const want of ['index.html', 'prices.html', 'faq.html', 'privacy.html', 'terms.html', 'llms.txt', 'sitemap.xml', 'robots.txt', 'james-walsh.vcf', 'styles.css', 'script.js', 'demo/index.html', 'demo/order.html', 'demo/owner.html'])
         if (!pages.has(want)) c.fails.push(want + ' is missing from the site');
     const demos = files.filter((f) => isDemo(f) && isHtml(f)).length;
-    if (demos < 22) c.fails.push('only ' + demos + ' demo pages found; there were 22');
+    if (demos < 26) c.fails.push('only ' + demos + ' demo pages found; there were 26');
 }
 
 async function checkLinks(pages) {
@@ -560,6 +560,48 @@ function checkHygiene() {
     }
 }
 
+function checkLabels(pages) {
+    const c = check(24, 'Every form field has a name a screen reader can say');
+    for (const [f, p] of pages) {
+        if (!isHtml(f)) continue;
+        const blank = (m) => m.replace(/[^\n]/g, ' ');       // keep line numbers right
+        const html = p.text.replace(/<!--[\s\S]*?-->/g, blank).replace(/<script\b[\s\S]*?<\/script>/gi, blank);
+        const labelFor = new Set([...html.matchAll(/<label\b[^>]*\bfor="([^"]+)"/gi)].map((m) => m[1]));
+        const inLabel = [];                                 // [start, end] of every <label>...</label>
+        let open = -1;
+        for (const m of html.matchAll(/<label\b[^>]*>|<\/label>/gi)) {
+            if (m[0][1] !== '/') { if (open < 0) open = m.index; } else if (open >= 0) { inLabel.push([open, m.index]); open = -1; }
+        }
+        for (const m of html.matchAll(/<(input|select|textarea)\b([^>]*)>/gi)) {
+            const attrs = m[2];
+            const attr = (name) => { const a = new RegExp('\\b' + name + '="([^"]*)"', 'i').exec(attrs); return a ? a[1].trim() : ''; };
+            const type = (attr('type') || 'text').toLowerCase();
+            if (m[1].toLowerCase() === 'input' && ['hidden', 'submit', 'button', 'reset', 'image'].includes(type)) continue;
+            if (attr('aria-label') || attr('aria-labelledby') || attr('title')) continue;
+            if (attr('id') && labelFor.has(attr('id'))) continue;
+            if (inLabel.some(([a, b]) => m.index > a && m.index < b)) continue;
+            c.fails.push(f + ':' + lineOf(html, m.index) + ' <' + m[1].toLowerCase() + (attr('name') ? ' name="' + attr('name') + '"' : '') + '> has no label, aria-label or title');
+        }
+    }
+}
+
+function checkDemoPrivacy(pages) {
+    const c = check(26, 'Every demo site has a privacy page, linked from the foot of its pages');
+    const sites = [...pages.keys()].filter((f) => isDemo(f) && /(^|\/)index\.html$/.test(f)).map((f) => f.slice(0, -'index.html'.length));
+    if (!sites.length) c.fails.push('no demo sites found');
+    for (const dir of sites) {
+        const priv = pages.get(dir + 'privacy.html');
+        if (!priv) { c.fails.push(dir + 'privacy.html is missing'); continue; }
+        const said = visible(priv.text);
+        for (const need of ['What we collect', 'Where it goes', 'How long we keep it', 'Who to ask']) if (!said.includes(need)) c.fails.push(dir + 'privacy.html has no "' + need + '" section');
+        for (const [f, p] of pages) {
+            if (!isHtml(f) || !f.startsWith(dir) || f.slice(dir.length).includes('/')) continue;
+            if (!/<footer\b/i.test(p.text)) continue;       // the owner's screen has its own plain shell
+            if (!/<footer\b[\s\S]*href="privacy(\.html)?"/i.test(p.text)) c.fails.push(f + ' has no Privacy link in its footer');
+        }
+    }
+}
+
 /* ---------- run ---------- */
 const PRICES = JSON.parse(fs.readFileSync(path.join(ROOT, 'checks/prices.json'), 'utf8'));
 const started = Date.now();
@@ -589,6 +631,8 @@ checkGuarantee(pages);
 await checkAddresses(pages);
 checkHygiene();
 checkRobots(pages);
+checkLabels(pages);
+checkDemoPrivacy(pages);
 
 /* ---------- report ---------- */
 results.sort((a, b) => a.n - b.n);

@@ -57,7 +57,7 @@
             <label>Your name<input type="text" name="name" required autocomplete="name"></label>
             <label>Email or phone<input type="text" name="contact" required></label>
             <label>How can we help?<textarea name="message" rows="4" required></textarea></label>
-            <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off">
+            <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Leave this box empty">
             <button type="submit" class="btn btn--solid">Send message</button>
             <p class="form__done" id="formDone" hidden></p>
         </form>
@@ -70,6 +70,7 @@
             <p class="foot__name">Tall Pine Accounting</p>
             <p>Demo address, Barrie, Ontario</p>
             <p><a href="tel:+17053002404">(705) 300-2404</a></p>
+            <p><a href="privacy.html">Privacy</a></p>
         </div>
         <p class="foot__by">Demo site. Website by <a href="https://bwabarrie.ca">Barrie Workflow Automation</a></p>
     </div>

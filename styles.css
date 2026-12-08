@@ -473,19 +473,19 @@ h1 em, h2 em { font-style: italic; font-weight: 400; color: var(--gold); }
 .phone__screen { position: relative; display: flex; flex-direction: column; min-height: 566px; padding: 52px 17px 17px; border-radius: 36px; overflow: hidden; background: var(--cream); color: #1d1d1b; text-align: left; font-size: 13px; line-height: 1.4; }
 .phone__cap { position: relative; z-index: 1; display: block; margin-top: 22px; color: var(--silver-dim); font-size: 0.84rem; }
 .ps-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #5d5b52; }
-.ps-demo { display: inline-block; background: var(--pine); color: var(--cream); font-size: 10px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; }
+.ps-demo { display: inline-block; background: var(--pine); color: var(--cream); font-size: 11px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; }
 .ps-name { font-family: var(--serif); font-weight: 500; font-size: 25px; line-height: 1.1; letter-spacing: -0.01em; color: var(--pine); margin-top: 15px; }
 .ps-sub { color: #5d5b52; font-size: 12.5px; margin: 4px 0 8px; }
 .ps-item { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; padding: 11px 0; border-bottom: 1px solid #e3ddce; }
 .ps-item b { display: block; font-weight: 600; font-size: 13.5px; }
-.ps-item small { color: #78766b; font-size: 11.5px; }
+.ps-item small { color: #5d5b52; font-size: 11.5px; }
 .ps-price { font-weight: 600; }
 .ps-add { position: relative; display: grid; place-items: center; width: 60px; height: 28px; border-radius: 999px; border: 1px solid var(--pine); color: var(--pine); font-size: 11.5px; font-weight: 600; }
 .ps-add i { grid-area: 1 / 1; font-style: normal; }
 .ps-add--go { background: var(--pine); color: var(--cream); animation: psFill 10s infinite; }
 .ps-add--go i:first-child { opacity: 0; animation: psOut 10s infinite; }
 .ps-add--go i:last-child { animation: psIn 10s infinite; }
-.ps-label { margin-top: 14px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #78766b; }
+.ps-label { margin-top: 14px; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #5d5b52; }
 .ps-times { display: flex; gap: 8px; margin-top: 8px; }
 .ps-times span { position: relative; flex: 1; text-align: center; padding: 7px 0; border: 1px solid #cfc8b6; border-radius: 8px; font-weight: 600; font-size: 12.5px; }
 .ps-times .ps-time--pick { background: var(--pine); border-color: var(--pine); color: var(--cream); animation: psPick 10s infinite; }
@@ -696,7 +696,7 @@ h1 { font-size: clamp(2.4rem, 5.6vw, 3.9rem); }
 .old__nav { background: #c0c0c0; border-top: 2px solid #fff; border-bottom: 2px solid #808080; padding: 4px 8px; color: #0000ee; text-decoration: underline; font-size: 0.8rem; }
 .old__body { padding: 14px 12px; max-width: 560px; margin: 0 auto; }
 .old__body p { margin: 0 0 9px; }
-.old__hi { color: #cc0000; font-weight: 700; font-style: italic; font-size: 1.05rem; }
+.old__hi { color: #a00000; font-weight: 700; font-style: italic; font-size: 1.05rem; }
 .old__small { font-size: 0.7rem; color: #333; margin-top: 16px; }
 
 .new__body li:first-child { border-top: 0; }

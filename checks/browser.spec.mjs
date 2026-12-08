@@ -73,6 +73,84 @@ for (const [size, viewport] of Object.entries(SIZES)) {
     });
 }
 
+/* ---- check 25: text can be read (contrast, size) and every form field has a name ---- */
+// Runs in the page. For each piece of text: its colour over what is really behind it must reach the WCAG AA ratio
+// (4.5 to 1, or 3 to 1 for large text), and it must be bigger than 10 px. Skipped: text over a picture or gradient
+// (can't be judged this way) and switched-off controls (exempt). Fade-ins are judged at their finished colour.
+function readability() {
+    const parse = (c) => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; };
+    const over = (top, under) => ({ r: top.r * top.a + under.r * (1 - top.a), g: top.g * top.a + under.g * (1 - top.a), b: top.b * top.a + under.b * (1 - top.a), a: 1 });
+    const lum = ({ r, g, b }) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+    const ratio = (a, b) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
+    const background = (el) => {
+        const layers = [];
+        for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
+            const cs = getComputedStyle(n);
+            if (cs.backgroundImage !== 'none') return null;
+            const c = parse(cs.backgroundColor);
+            if (c && c.a > 0) { layers.push(c); if (c.a === 1) break; }
+        }
+        let base = { r: 255, g: 255, b: 255, a: 1 };
+        for (let i = layers.length - 1; i >= 0; i--) base = over(layers[i], base);
+        return base;
+    };
+    const shown = (el) => {
+        if (!el.getClientRects().length) return false;
+        for (let n = el; n && n.nodeType === 1; n = n.parentElement) { const cs = getComputedStyle(n); if (cs.visibility === 'hidden' || cs.display === 'none') return false; }
+        return true;
+    };
+    const say = (el) => '<' + el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/).join('.') : '') + '> "' + (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40) + '"';
+    const found = [];
+    for (const el of document.querySelectorAll('body *')) {
+        if (['SCRIPT', 'STYLE', 'NOSCRIPT', 'SVG', 'PATH'].includes(el.tagName.toUpperCase())) continue;
+        if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) || !shown(el)) continue;
+        if (el.closest('[disabled], [aria-disabled="true"]')) continue;
+        const cs = getComputedStyle(el), size = parseFloat(cs.fontSize);
+        if (size <= 10) found.push('very small text (' + size + ' px): ' + say(el));
+        const bg = background(el), fg0 = parse(cs.color);
+        if (!bg || !fg0) continue;
+        let op = 1;
+        for (let n = el; n && n.nodeType === 1; n = n.parentElement) op *= (Number(getComputedStyle(n).opacity) || 1);
+        const big = size >= 24 || (size >= 18.66 && Number(cs.fontWeight) >= 700);
+        const r = ratio(over({ ...fg0, a: fg0.a * op }, bg), bg);
+        if (r < (big ? 3 : 4.5)) found.push('low contrast (' + r.toFixed(2) + ' to 1, needs ' + (big ? '3' : '4.5') + '): ' + say(el));
+    }
+    for (const el of document.querySelectorAll('input, select, textarea')) {
+        if (['hidden', 'submit', 'button', 'reset', 'image'].includes(el.type)) continue;
+        const named = el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || el.getAttribute('title') || el.closest('label') || (el.id && document.querySelector('label[for="' + CSS.escape(el.id) + '"]'));
+        if (!named) found.push('form field with no label: <' + el.tagName.toLowerCase() + ' name="' + el.name + '">');
+    }
+    return [...new Set(found)];
+}
+async function settle(page) {      // finish fade-ins and slides so colours are the final ones
+    await page.addStyleTag({ content: '*, *::before, *::after { animation: none !important; transition: none !important; }' });
+    await page.waitForTimeout(400);
+}
+
+for (const [size, viewport] of Object.entries(SIZES)) {
+    test.describe(size + ' readability', () => {
+        test.use({ viewport });
+        for (const p of PAGES) {
+            test(`${p} has readable text and labelled form fields`, async ({ page }) => {
+                await page.goto(p, { waitUntil: 'load' });
+                await settle(page);
+                expect(await page.evaluate(readability), p + ' at ' + size + ' width').toEqual([]);
+            });
+        }
+        test('the demo shop stays readable with every quick switch on', async ({ page }) => {
+            await page.goto('/demo/order');
+            await page.evaluate(() => localStorage.setItem('kit-switches-' + document.body.getAttribute('data-site'), JSON.stringify({ closed: true, sold: ['sourdough'], paused: true, booked: false, notice: '' })));
+            for (const p of ['/demo/order#switches', '/demo/', '/demo/prices', '/demo/owner']) {
+                await page.goto(p, { waitUntil: 'load' });
+                await settle(page);
+                expect(await page.evaluate(readability), p + ' with the switches on, at ' + size + ' width').toEqual([]);
+            }
+            await page.goto('/demo/order');
+            await expect(page.locator('[data-item="sourdough"]')).toHaveClass(/soldout/);
+        });
+    });
+}
+
 /* ---- check 4: the price builder ---- */
 test.describe('price builder', () => {
     test.use({ viewport: SIZES.desktop });
